@@ -1,0 +1,51 @@
+{
+  "name": "bb-plugin-quota-bar",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dezonik/bb-plugin-quota-bar.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "quota",
+    "limits",
+    "usage",
+    "codex",
+    "claude",
+    "gemini",
+    "antigravity",
+    "sidebar"
+  ],
+  "engines": {
+    "bb": ">=0.51",
+    "bbPluginSdk": ">=0.6.216"
+  },
+  "bb": {
+    "name": "Quota Bar",
+    "description": "Show remaining quota bars and reset timers for Codex, Claude Code, and Antigravity right in the sidebar footer.",
+    "branding": {
+      "icon": "Gauge"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "bbMarketplace": {
+    "category": "token-usage-and-limits",
+    "secondaryCategories": [
+      "agents-and-providers"
+    ]
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,5 +1,7 @@
 # bb-plugin-quota-bar
 
+![Quota Bar in BB sidebar footer](./screenshots/footer-bar.png)
+
 A [BB](https://getbb.app) plugin that replaces the sidebar footer Provider usage icon with a compact remaining-quota bar and reset countdown for every active provider (Codex, Claude Code, Google Antigravity, Grok Build, OpenCode, and any other `provider-usage.v1` source).
 
 ## Features

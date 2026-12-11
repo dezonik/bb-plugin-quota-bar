@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-quota-bar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -36,6 +36,9 @@
     "category": "token-usage-and-limits",
     "secondaryCategories": [
       "agents-and-providers"
+    ],
+    "screenshots": [
+      "./screenshots/footer-bar.png"
     ]
   },
   "dependencies": {

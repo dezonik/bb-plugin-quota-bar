@@ -4,8 +4,9 @@ import {
 } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 
+import { antigravityIds } from "./antigravity";
+
 export const USAGE_UPDATED_CHANNEL = "usage-updated";
-const ANTIGRAVITY_PROVIDER_ID = "acp-antigravity";
 
 const scopeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("shared") }).strict(),
@@ -207,7 +208,7 @@ function classifyWindowGroup(
   providerId: string,
   window: UsageWindow,
 ): "primary" | "claude" | "other" {
-  if (providerId !== ANTIGRAVITY_PROVIDER_ID) {
+  if (!antigravityIds.has(providerId)) {
     return "primary";
   }
   const hint = `${window.model ?? ""} ${window.label}`.trim();
@@ -222,7 +223,7 @@ function formatWindowLabel(
   window: UsageWindow,
 ): string {
   const code = shortWindowCode(window.kind, window.label);
-  if (providerId === ANTIGRAVITY_PROVIDER_ID) {
+  if (antigravityIds.has(providerId)) {
     if (groupKind === "primary") return code;
     if (groupKind === "claude") return `${code} Claude`;
     const model = window.model?.trim();
@@ -241,7 +242,7 @@ function mapProviderWindows(
 ): RemainingWindow[] {
   // Detect depleted weekly groups on Antigravity where 5h is paused with usedPercent=0 & resetsAt=null
   const depletedWeeklyGroups = new Set<string>();
-  if (providerId === ANTIGRAVITY_PROVIDER_ID) {
+  if (antigravityIds.has(providerId)) {
     for (const w of rawWindows) {
       if (w.kind === "weekly" && w.usedPercent >= 100) {
         depletedWeeklyGroups.add(classifyWindowGroup(providerId, w));
@@ -257,7 +258,7 @@ function mapProviderWindows(
     .filter(({ group }) => includeThirdPartyModels || group !== "claude")
     .map(({ w, group }) => {
       const pausedByWeekly =
-        providerId === ANTIGRAVITY_PROVIDER_ID &&
+        antigravityIds.has(providerId) &&
         w.kind === "five-hour" &&
         w.resetsAt === null &&
         w.usedPercent === 0 &&
@@ -323,23 +324,6 @@ function pickHeadline(
     sessionPercent: sessionWin ? sessionWin.remainingPercent : null,
     weeklyPercent: weeklyWin ? weeklyWin.remainingPercent : null,
   };
-}
-
-function providerSortRank(providerId: string): number {
-  switch (providerId) {
-    case "codex":
-      return 0;
-    case "claude-code":
-      return 1;
-    case ANTIGRAVITY_PROVIDER_ID:
-      return 2;
-    case "acp-grok":
-      return 3;
-    case "acp-opencode":
-      return 4;
-    default:
-      return 50;
-  }
 }
 
 export default async function plugin(bb: BbPluginApi) {
@@ -533,7 +517,7 @@ export default async function plugin(bb: BbPluginApi) {
               includeThirdPartyModels,
             );
             const preferPrimaryOnly =
-              resource.providerId === ANTIGRAVITY_PROVIDER_ID
+              antigravityIds.has(resource.providerId)
                 ? pillAntigravityScope !== "all"
                 : true;
             const summary = pickHeadline(windows, preferPrimaryOnly);
@@ -589,13 +573,7 @@ export default async function plugin(bb: BbPluginApi) {
       ),
     );
 
-    return snapshots
-      .filter((item): item is ProviderSnapshot => item !== null)
-      .sort(
-        (a, b) =>
-          providerSortRank(a.providerId) - providerSortRank(b.providerId) ||
-          a.displayName.localeCompare(b.displayName),
-      );
+    return snapshots.filter((item): item is ProviderSnapshot => item !== null);
   }
 
   bb.rpc.register(uiRpcContract, {

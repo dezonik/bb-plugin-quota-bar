@@ -25,3 +25,13 @@ npx tsc -p tsconfig.json
 bb plugin build .
 bb plugin install .
 ```
+
+## Provider order and Antigravity profiles
+
+Reorder providers in **Settings → Providers** to change the order in both the footer and its tooltip.
+Providers without usage data may be absent.
+
+If you run a second Antigravity profile, register it as an ACP agent with ID
+`antigravity-2` and enable `providerUsage`. Quota Bar shows separate limits for
+`acp-antigravity` and `acp-antigravity-2`. Both use the Antigravity icon in BB
+and share the same display preferences. Each profile needs its own sign-in.

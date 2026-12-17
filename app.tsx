@@ -7,6 +7,7 @@ import {
   useRealtimeConnectionState,
   useRpc,
 } from "@get-bb/plugin-sdk/app";
+import { antigravityIds } from "./antigravity";
 import type { ProviderSnapshot, UsageSnapshot, uiRpcContract } from "./server";
 
 const USAGE_UPDATED_CHANNEL = "usage-updated";
@@ -19,6 +20,7 @@ const OPEN_ATTR = "data-bb-qb-open";
 interface ProviderMeta {
   id: string;
   logoUrl?: string | null;
+  order: number;
   icon?: { glyph: string } | string | null;
   strings?: {
     iconTint?: { light: string; dark: string } | null;
@@ -71,8 +73,9 @@ function UsageDataKeeper() {
 
   useEffect(() => {
     const next: Record<string, ProviderMeta> = {};
-    for (const p of providers) {
+    for (const [order, p] of providers.entries()) {
       next[p.id] = {
+        order,
         id: p.id,
         logoUrl: p.logoUrl,
         icon: p.icon,
@@ -285,7 +288,10 @@ function buildProviderTooltip(provider: ProviderSnapshot): string {
 
 function FooterUsagePill() {
   const { snapshot, isLoading, providersById } = useUsageStore();
-  const providers = snapshot?.providers ?? [];
+  const rank = (id: string) => providersById[id]?.order ?? Number.MAX_SAFE_INTEGER;
+  const providers = [...(snapshot?.providers ?? [])].sort(
+    (a, b) => rank(a.providerId) - rank(b.providerId),
+  );
 
   const tooltip =
     providers.length > 0
@@ -520,7 +526,20 @@ button[${OPEN_ATTR}="true"]:has([${PILL_ATTR}="true"]) {
 }
 `;
 
+// BB's ACP registry mark, also used for the custom profile.
+function AntigravityIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" className={className} aria-hidden="true">
+      <path d="M14.1452 14.6818C14.9937 15.3182 16.2664 14.894 15.0997 13.7273C11.5998 10.3333 12.3421 1 7.99366 1C3.64518 1 4.3876 10.3333 0.887603 13.7273C-0.385123 15 0.993664 15.3182 1.84215 14.6818C5.13002 12.4545 4.9179 8.5303 7.99366 8.5303C11.0694 8.5303 10.8573 12.4545 14.1452 14.6818Z" fill="currentColor"/>
+    </svg>
+  );
+}
+
 export default definePluginApp((app) => {
+  for (const providerId of antigravityIds) {
+    app.slots.experimental_providerIcon({ providerKind: "agent", providerId, icon: AntigravityIcon });
+  }
+
   app.slots.experimental_appOverlay({
     id: "usage-data-keeper",
     component: UsageDataKeeper,

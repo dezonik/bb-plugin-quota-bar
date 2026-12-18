@@ -31,7 +31,7 @@ bb plugin install .
 Reorder providers in **Settings → Providers** to change the order in both the footer and its tooltip.
 Providers without usage data may be absent.
 
-If you run a second Antigravity profile, register it as an ACP agent with ID
-`antigravity-2` and enable `providerUsage`. Quota Bar shows separate limits for
-`acp-antigravity` and `acp-antigravity-2`. Both use the Antigravity icon in BB
-and share the same display preferences. Each profile needs its own sign-in.
+For a second or third Antigravity profile, register the ACP agent IDs
+`antigravity-2` and `antigravity-3` as needed and enable `providerUsage`.
+Each profile has its own sign-in and quota limits. All three use the same
+Antigravity icon in BB and share the same display preferences.

@@ -3,7 +3,7 @@ See your lowest remaining quota window and its reset countdown for every active 
 ## What you get
 
 - The footer and tooltip follow the order you set in **Settings → Providers**.
-- Two Antigravity profiles can show separate limits with the same icon. Use the ACP agent ID `antigravity-2` for the second profile and enable `providerUsage`.
+- Up to three Antigravity profiles can show separate limits with the same icon. Use ACP agent IDs `antigravity-2` and `antigravity-3` for additional profiles and enable `providerUsage`.
 - **Live sidebar footer indicator:** Replaces the default Provider usage chart icon with a compact strip showing each installed provider's icon, reset countdown (`5d`, `4h`, `45m`), and a remaining-capacity progress bar (`0%` means exhausted).
 - **Automatic bottleneck tracking:** Picks the window with the lowest remaining quota for each provider. If your 7-day quota is lower than your 5-hour quota, it tracks the 7-day window; as soon as the 5-hour window drops lower, it switches to the 5-hour window.
 - **Native Provider usage popup:** Clicking the indicator opens BB's built-in Provider usage popover for the full per-window breakdown. Hovering shows exact remaining percentages and reset times in a tooltip.
